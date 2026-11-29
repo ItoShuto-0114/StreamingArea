@@ -1,29 +1,32 @@
+using System;
 using UnityEngine;
 
 public class ComboCounter
 {
-     UserData _data;
+    UserData _data;
     float _maxFever;
     private float _currentScore;
-    private float _feverRate =1;
-    public ComboCounter(float max,UserData data)
+    private float _feverRate = 1;
+    public float CurrentScore => _currentScore;
+    public float MaxFever => _maxFever;
+    public ComboCounter(float max, UserData data)
     {
         _maxFever = max;
         _data = data;
     }
-    public void AddFever(float value,string reason)
+    public void AddFever(float value, string reason)
     {
-        Debug.Log("data null? " + (_data == null));
-        _currentScore = Mathf.Clamp(_currentScore + value * _feverRate,0, _maxFever);
+        _currentScore = Mathf.Clamp(_currentScore + value * _feverRate, 0, _maxFever);
         if (_data != null)
         {
             _data.CurrentFever = _currentScore;
             if (_currentScore > _data.MaxFever) _data.MaxFever = _currentScore;
         }
-        Debug.Log(reason);
+        OnFeverChanged?.Invoke(value * _feverRate, reason);
     }
     public void SetFeverRate(float feverrate)
     {
         _feverRate = feverrate;
     }
+    public event Action<float, string> OnFeverChanged;
 }
