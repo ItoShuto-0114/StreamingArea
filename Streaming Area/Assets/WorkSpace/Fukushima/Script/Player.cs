@@ -117,7 +117,7 @@ public class Player : MonoBehaviour,IDamageable
         if (Keyboard.current.tabKey.wasPressedThisFrame)
         {
             _style.ChangeStyle();
-            StyleStats stats = _style.GetStats();
+            StyleRates stats = _style.GetRates();
             _controller.SetSpeedRate(stats.SpeedRate);
             _attack.SetRate(stats.PowerRate,stats.AttackSpeedRate,stats.HitBoxRate);
             _comboCounter?.SetFeverRate(stats.FeverRate);
@@ -186,12 +186,12 @@ public class Player : MonoBehaviour,IDamageable
     }
     public void TakeDamage(float damage)
     {
-        float takedamagerate = _style.GetStats().TakeDamageRate;
+        float takedamagerate = _style.GetRates().TakeDamageRate;
         _currentHp = Mathf.Clamp(_currentHp - damage * takedamagerate, 0, _maxHp);
         _comboCounter?.AddFever(-_damageLossPoint, "ダメージ(被弾)");
         if (_currentHp<=0)
         {
-            GameManager.Instance?.EndGame(GameResult.GameOver);
+            GameManager.Instance?.ResultGame(GameResult.GameOver);
             Debug.Log("ゲームオーバー");
         }
     }
