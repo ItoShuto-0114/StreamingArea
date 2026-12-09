@@ -47,6 +47,8 @@ public class Player : MonoBehaviour,IDamageable
     public ComboCounter ComboCounter => _comboCounter;
     void Start()
     {
+        GameManager.Instance.StartStage();
+
         // ピュアクラスはGetComponentできないので、Playerが必要なものを集めて渡す
         Rigidbody rb = GetComponent<Rigidbody>();
 

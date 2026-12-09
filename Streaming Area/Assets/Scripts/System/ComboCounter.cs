@@ -13,6 +13,7 @@ public class ComboCounter
     {
         _maxFever = max;
         _data = data;
+        if (_data != null) _data.CurrentFever = 0;
     }
     public void AddFever(float value, string reason)
     {

@@ -15,16 +15,30 @@ public class GameManager : Singleton<GameManager>
     public GameResult Result { get; private set; } = GameResult.None;
     [Header("Å‘å”M‹¶’l"),SerializeField]private float _feverLimit;
     public float FeverLimit => _feverLimit;
+    float _startTime;
+    bool _isPlaying;
     public void ResultGame(GameResult result)
     {
         if (Result != GameResult.None) return;
         Result = result;
+        if(_isPlaying)
+        {
+            _userData.ClearTime = Time.time - _startTime;
+            _isPlaying = false;
+        }
         EnemyManager.Instance?.ResetState();
         SceneController.Instance.SceneChanger("Result");
+    }
+    public void StartStage()
+    {
+        ResetResult();
+        _startTime = Time.time;
+        _isPlaying = true;
     }
     public void ResetResult()
     {
         Result = GameResult.None;
-        //_userData = new();
+        _userData.ResetData();
     }
+
 }
