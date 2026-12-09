@@ -13,21 +13,32 @@ public class GameManager : Singleton<GameManager>
     [SerializeField]UserData _userData;
     public UserData userData {  get { return _userData; } }
     public GameResult Result { get; private set; } = GameResult.None;
-    public void EndGame(GameResult result)
+    [Header("Å‘å”M‹¶’l"),SerializeField]private float _feverLimit;
+    public float FeverLimit => _feverLimit;
+    float _startTime;
+    bool _isPlaying;
+    public void ResultGame(GameResult result)
     {
         if (Result != GameResult.None) return;
         Result = result;
+        if(_isPlaying)
+        {
+            _userData.ClearTime = Time.time - _startTime;
+            _isPlaying = false;
+        }
         EnemyManager.Instance?.ResetState();
-        SceneChange(3); //ResultScene‚Ö
+        SceneController.Instance.SceneChanger("Result");
     }
-    public void SceneChange(int scenenumber)
+    public void StartStage()
     {
-        SceneManager.LoadScene(scenenumber);
         ResetResult();
+        _startTime = Time.time;
+        _isPlaying = true;
     }
     public void ResetResult()
     {
         Result = GameResult.None;
-        //_userData = new();
+        _userData.ResetData();
     }
+
 }

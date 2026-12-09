@@ -18,6 +18,7 @@ public class Player : MonoBehaviour,IDamageable
 
     [Header("攻撃")]
     [SerializeField] PlayerAttack _attack;
+    [SerializeField] float _maxResonantGauge = 100;
 
     [Header("スタイルチェンジ")]
     [SerializeField] PlayerStyle _style;
@@ -28,7 +29,6 @@ public class Player : MonoBehaviour,IDamageable
 
     [Header("熱狂値")]
     [SerializeField,Header("被弾したときの引かれる熱狂値")]private float _damageLossPoint = 200;
-    [SerializeField] private float _maxFever = 10000;
 
 
 
@@ -37,9 +37,18 @@ public class Player : MonoBehaviour,IDamageable
     private int _facing = 1;
     private bool _isdashing = false;
 
+    private ResonantEnergy _resonantEnergy;
+    public ResonantEnergy ResonantEnergy => _resonantEnergy;
+
+    public float CurrentHp => _currentHp;
+    public float MaxHp => _maxHp;
+
     private ComboCounter _comboCounter;
+    public ComboCounter ComboCounter => _comboCounter;
     void Start()
     {
+        GameManager.Instance.StartStage();
+
         // ピュアクラスはGetComponentできないので、Playerが必要なものを集めて渡す
         Rigidbody rb = GetComponent<Rigidbody>();
 
@@ -49,10 +58,13 @@ public class Player : MonoBehaviour,IDamageable
             _moveSpeed, _jumpPower, _dashSpeed,
             _wallCheckDistance, _groundCheckDistance, _wallKickWaitTime);
 
+        _resonantEnergy = new ResonantEnergy(_maxResonantGauge);
+        _attack.SetResonantEnergy(_resonantEnergy);
+
         _currentHp = _maxHp;
 
         _attack.TakePlayerInfo(transform, 1);
-        _comboCounter = new(_maxFever,GameManager.Instance?.userData);
+        _comboCounter = new(GameManager.Instance.FeverLimit,GameManager.Instance?.userData);
         _attack.SetFever(_comboCounter);
     }
 
@@ -107,7 +119,7 @@ public class Player : MonoBehaviour,IDamageable
         if (Keyboard.current.tabKey.wasPressedThisFrame)
         {
             _style.ChangeStyle();
-            StyleStats stats = _style.GetStats();
+            StyleRates stats = _style.GetRates();
             _controller.SetSpeedRate(stats.SpeedRate);
             _attack.SetRate(stats.PowerRate,stats.AttackSpeedRate,stats.HitBoxRate);
             _comboCounter?.SetFeverRate(stats.FeverRate);
@@ -176,12 +188,13 @@ public class Player : MonoBehaviour,IDamageable
     }
     public void TakeDamage(float damage)
     {
-        float takedamagerate = _style.GetStats().TakeDamageRate;
+        float takedamagerate = _style.GetRates().TakeDamageRate;
         _currentHp = Mathf.Clamp(_currentHp - damage * takedamagerate, 0, _maxHp);
         _comboCounter?.AddFever(-_damageLossPoint, "ダメージ(被弾)");
         if (_currentHp<=0)
         {
-            GameManager.Instance?.EndGame(GameResult.GameOver);
+            GameManager.Instance?.ResultGame(GameResult.GameOver);
+            Debug.Log("ゲームオーバー");
         }
     }
 }

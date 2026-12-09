@@ -8,4 +8,11 @@ public class UserData
     public float MaxFever;
     public float CurrentFever;
     public float TotalMoney;
+
+    public void ResetData()
+    {
+        CurrentFever = 0;
+        MaxFever = 0;
+    }
+
 }

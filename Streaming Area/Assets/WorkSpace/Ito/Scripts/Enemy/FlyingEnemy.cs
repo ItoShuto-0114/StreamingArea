@@ -47,7 +47,7 @@ public class FlyingEnemy : EnemyBase
         _bulletPool = new ObjectPool<EnemyBullet>(_bullet, _poolSize, transform);
         _centerPos = transform.position;
         _targetX = RandomDirection();
-        _rend = GetComponent<Renderer>();
+        _rend = GetComponentInChildren<Renderer>();
         _originalColor = _rend.material.color;
     }
 

@@ -85,7 +85,7 @@ public class EnemyManager : Singleton<EnemyManager>
         Debug.Log("Žc‚è"+_enemyList.Count);
         if(_enemyList.Count == 0)
         {
-            GameManager.Instance?.EndGame(GameResult.Clear);
+            GameManager.Instance?.ResultGame(GameResult.Clear);
         }
     }
 }
