@@ -12,6 +12,7 @@ public struct HitBox
     [Tooltip("攻撃を離してから判定が出るまで")]public float Startup;
     [Tooltip("判定が出ている時間")]public float Active;
     [Tooltip("判定が消えてから次の入力を受けるまで")]public float Recovery;
+    [Tooltip("当たった時に追加される共振ゲージの数値")] public float ResonantPoint;
     [Tooltip("当たった時に追加される熱狂値")] public float FeverPoint;
 }
 [System.Serializable]
@@ -36,12 +37,12 @@ public class PlayerAttack
     [Header("通常攻撃とチャージ攻撃を切り替える時間"), SerializeField] float _chargeRequiredTime = 0.5f;
 
     [Header("当たり判定")]
-    [SerializeField] HitBox _firstAttack = new() { Name = "一段目", Offset = new Vector3(1, 0, 0), Size = new Vector3(1, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, FeverPoint = 50f };
-    [SerializeField] HitBox _secondAttack = new() { Name = "二段目", Offset = new Vector3(1, 0, 0), Size = new Vector3(1, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, FeverPoint = 70f };
-    [SerializeField] HitBox _thirdAttack = new() { Name = "三段目", Offset = new Vector3(1, 0, 0), Size = new Vector3(1.5f, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, FeverPoint = 100f };
-    [SerializeField] HitBox _chargeAttack = new() { Name = "チャージ攻撃", Offset = new Vector3(1, 0, 0), Size = new Vector3(2, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, FeverPoint = 200f };
-    [SerializeField] HitBox _jumpAttack = new() { Name = "ジャンプ攻撃", Offset = new Vector3(1, 0, 0), Size = new Vector3(2, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, FeverPoint = 150f };
-    [SerializeField] HitBox _dashAttack = new() { Name = "ダッシュ攻撃", Offset = new Vector3(1, 0, 0), Size = new Vector3(2, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, FeverPoint = 200f };
+    [SerializeField] HitBox _firstAttack = new() { Name = "一段目", Offset = new Vector3(1, 0, 0), Size = new Vector3(1, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, ResonantPoint = 10,FeverPoint = 50f };
+    [SerializeField] HitBox _secondAttack = new() { Name = "二段目", Offset = new Vector3(1, 0, 0), Size = new Vector3(1, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, ResonantPoint = 15, FeverPoint = 70f };
+    [SerializeField] HitBox _thirdAttack = new() { Name = "三段目", Offset = new Vector3(1, 0, 0), Size = new Vector3(1.5f, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, ResonantPoint = 20, FeverPoint = 100f };
+    [SerializeField] HitBox _chargeAttack = new() { Name = "チャージ攻撃", Offset = new Vector3(1, 0, 0), Size = new Vector3(2, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, ResonantPoint = 30, FeverPoint = 200f };
+    [SerializeField] HitBox _jumpAttack = new() { Name = "ジャンプ攻撃", Offset = new Vector3(1, 0, 0), Size = new Vector3(2, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, ResonantPoint = 20, FeverPoint = 150f };
+    [SerializeField] HitBox _dashAttack = new() { Name = "ダッシュ攻撃", Offset = new Vector3(1, 0, 0), Size = new Vector3(2, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, ResonantPoint = 10, FeverPoint = 200f };
     Transform _player;
     int _facing;
     int _combo;
@@ -56,6 +57,7 @@ public class PlayerAttack
     float _hitBoxRate = 1;
     
     ComboCounter _counter;
+    ResonantEnergy _resonantEnergy;
     public void TakePlayerInfo(Transform player, int facing)
     {
         _player = player;
@@ -219,6 +221,7 @@ public class PlayerAttack
                 target.TakeDamage(damage);
                 _counter?.AddFever(box.FeverPoint, box.Name + "が当たった");
                 Debug.Log(target + "に" + damage + "ダメージ!");
+                _resonantEnergy?.AddResonantEnergy(box.ResonantPoint);
             }
         }
     }
@@ -238,5 +241,9 @@ public class PlayerAttack
         _powerRate = powerrate;
         _attackSpeedRate = attackspeedrate;
         _hitBoxRate = hitboxrate;
+    }
+    public void SetResonantEnergy(ResonantEnergy ResonantEnergy)
+    {
+        _resonantEnergy = ResonantEnergy;
     }
 }

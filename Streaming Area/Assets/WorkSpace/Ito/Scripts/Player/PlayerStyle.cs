@@ -9,8 +9,14 @@ public enum StyleType
     Unison,
     Berserk
 }
+public enum StyleState
+{
+    Unavailable, 
+    Available, 
+    Active
+}
 [System.Serializable]
-public struct StyleStats
+public struct StyleRates
 {
     [Tooltip("速さの倍率")] public float SpeedRate;
     [Tooltip("攻撃力の倍率")] public float PowerRate;
@@ -23,16 +29,16 @@ public struct StyleStats
 public class PlayerStyle
 {
     [Header("スピードシフト")]
-    [SerializeField] StyleStats _speedShift = new() {SpeedRate = 1.2f,PowerRate = 1,TakeDamageRate = 0,AttackSpeedRate = 0,FeverRate = 0,HitBoxRate = 0};
+    [SerializeField] StyleRates _speedShift = new() {SpeedRate = 1.2f,PowerRate = 1,TakeDamageRate = 0,AttackSpeedRate = 0,FeverRate = 0,HitBoxRate = 0};
     
     [Header("ブレードシフト")]
-    [SerializeField] StyleStats _bladeShift = new() { SpeedRate = 1.2f, PowerRate = 1, TakeDamageRate = 0, AttackSpeedRate = 0, FeverRate = 0, HitBoxRate = 0 };
+    [SerializeField] StyleRates _bladeShift = new() { SpeedRate = 1.2f, PowerRate = 1, TakeDamageRate = 0, AttackSpeedRate = 0, FeverRate = 0, HitBoxRate = 0 };
 
     [Header("ユニゾンシフト")]
-    [SerializeField] StyleStats _unisonShift = new() { SpeedRate = 1.2f, PowerRate = 1, TakeDamageRate = 0, AttackSpeedRate = 0, FeverRate = 0, HitBoxRate = 0 };
+    [SerializeField] StyleRates _unisonShift = new() { SpeedRate = 1.2f, PowerRate = 1, TakeDamageRate = 0, AttackSpeedRate = 0, FeverRate = 0, HitBoxRate = 0 };
 
     [Header("バーサクシフト")]
-    [SerializeField] StyleStats _berserkShift = new() { SpeedRate = 1.2f, PowerRate = 1, TakeDamageRate = 0, AttackSpeedRate = 0, FeverRate = 0, HitBoxRate = 0 };
+    [SerializeField] StyleRates _berserkShift = new() { SpeedRate = 1.2f, PowerRate = 1, TakeDamageRate = 0, AttackSpeedRate = 0, FeverRate = 0, HitBoxRate = 0 };
 
     public StyleType CurrentStyle { get; private set; } = StyleType.None;
     public void ChangeStyle()
@@ -61,7 +67,7 @@ public class PlayerStyle
         }
         Debug.Log(CurrentStyle);
     }
-    public StyleStats GetStats()
+    public StyleRates GetRates()
     {
         switch(CurrentStyle)
         {
@@ -77,6 +83,6 @@ public class PlayerStyle
             case StyleType.Berserk:
                 return _berserkShift;
         }
-        return new StyleStats { SpeedRate = 1, PowerRate = 1, TakeDamageRate = 1, AttackSpeedRate = 1, FeverRate = 1,HitBoxRate = 1 };
+        return new StyleRates { SpeedRate = 1, PowerRate = 1, TakeDamageRate = 1, AttackSpeedRate = 1, FeverRate = 1,HitBoxRate = 1 };
     }
 }
