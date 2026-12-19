@@ -30,7 +30,7 @@ public class Player : MonoBehaviour,IDamageable
     [Header("熱狂値")]
     [SerializeField,Header("被弾したときの引かれる熱狂値")]private float _damageLossPoint = 200;
 
-
+    [SerializeField] Transform _model;
 
     private PlayerController _controller;
     private int _priorityDir = 0;   // 優先する入力（-1：左 0：入力なし 1：右）
@@ -79,6 +79,7 @@ public class Player : MonoBehaviour,IDamageable
         if (_priorityDir != 0)
         {
             _facing = _priorityDir;
+            _model.localRotation = Quaternion.Euler(0, _facing > 0 ? 0 : 180, 0);
         }
         _attack.TakePlayerInfo(transform, _facing);
         _attack.UpdateAttack();

@@ -9,6 +9,7 @@ public class ComboCounter
     private float _feverRate = 1;
     public float CurrentScore => _currentScore;
     public float MaxFever => _maxFever;
+    public float Ratio => _maxFever <= 0 ? 0 : _currentScore / _maxFever;
     public ComboCounter(float max, UserData data)
     {
         _maxFever = max;

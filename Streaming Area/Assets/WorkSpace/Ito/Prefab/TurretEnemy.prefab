@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &4525947685024912230
+--- !u!1 &4933318769511620935
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,7 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 3207048230686811510}
+  - component: {fileID: 7396207817695693831}
   m_Layer: 0
   m_Name: muzzle
   m_TagString: Untagged
@@ -16,22 +16,22 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &3207048230686811510
+--- !u!4 &7396207817695693831
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4525947685024912230}
+  m_GameObject: {fileID: 4933318769511620935}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: 0.497, z: 0.366}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 363179044002368169}
+  m_Father: {fileID: 4354817625518829818}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &180421164787428674
+--- !u!1001 &4316087762246014737
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -39,129 +39,83 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.52
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.75
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_LocalRotation.w
       value: 0.7071068
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_LocalRotation.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7071068
+      value: -0.7071068
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_LocalRotation.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
-      value: 90
+      value: -90
       objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - target: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - target: {fileID: -7511558181221131132, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8a71073c49505e74c83faf2306370622, type: 2}
+    - target: {fileID: 919132149155446097, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_Name
-      value: TurretEnemy
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 34713f726231f5241b06b50450de0f85, type: 3}
-      propertyPath: m_IsActive
-      value: 1
+      value: TurretEnemy 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - targetCorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3207048230686811510}
+      addedObject: {fileID: 7396207817695693831}
     m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 3367975266099289285}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+      addedObject: {fileID: 8374612033176501636}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6558210875126999972}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 34713f726231f5241b06b50450de0f85, type: 3}
+      addedObject: {fileID: 5970128579792188820}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 281889456978385979}
-  m_SourcePrefab: {fileID: 100100000, guid: 34713f726231f5241b06b50450de0f85, type: 3}
---- !u!4 &363179044002368169 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 34713f726231f5241b06b50450de0f85, type: 3}
-  m_PrefabInstance: {fileID: 180421164787428674}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &1027266867805343763 stripped
+      addedObject: {fileID: 6713164752499862458}
+  m_SourcePrefab: {fileID: 100100000, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
+--- !u!1 &3973506526556498496 stripped
 GameObject:
-  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 34713f726231f5241b06b50450de0f85, type: 3}
-  m_PrefabInstance: {fileID: 180421164787428674}
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
+  m_PrefabInstance: {fileID: 4316087762246014737}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &3367975266099289285
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1027266867805343763}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee07e8c4a0f0a16438a14c213f1edfdc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::TurretEnemy
-  _hp: 7000
-  _speed: 0
-  _power: 0
-  _duration: 0
-  _isLockOn: 0
-  DetectWidth: 20
-  DetectHeight: 10
-  LaserLength: 10
-  LaserOrigin: {fileID: 3207048230686811510}
-  SameYThreshold: 3
-  LaserStartDelay: 3
-  LaserDuration: 3
-  LaserDamageRate: 1
-  LaserSpeed: 10
-  UseInstantLaser: 0
-  UseWallReflection: 1
-  MaxReflectionCount: 3
-  DestroyOnReflectionLimit: 1
-  MaxLesarAngle: 120
-  UseBarrier: 1
-  BarrierSpawnTiming: 2
-  UseBarrierRefraction: 1
-  RefractionDamageRate: 1.5
-  RefractionCanReflectWall: 1
-  LoopDelayAfterAction: 0
-  _barrierPrefab: {fileID: 8817881368668057541, guid: eee3cad405b36f245bb5afe60d88cabc, type: 3}
-  _barrierSpawnDistance: 3
-  _isFacingRight: 0
-  _refractionStrength: 0.4
---- !u!65 &6558210875126999972
+--- !u!65 &8374612033176501636
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1027266867805343763}
+  m_GameObject: {fileID: 3973506526556498496}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -174,16 +128,57 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.914261, y: 1.2417058, z: 0.7097037}
-  m_Center: {x: 0.042869747, y: -0.15962702, z: -0.018234223}
---- !u!120 &281889456978385979
+  m_Size: {x: 0.9927392, y: 1.1996439, z: 0.81188923}
+  m_Center: {x: 0.006117688, y: 0.5998219, z: 0.0000006407501}
+--- !u!114 &5970128579792188820
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3973506526556498496}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee07e8c4a0f0a16438a14c213f1edfdc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TurretEnemy
+  _hp: 10000
+  _speed: 0
+  _power: 0
+  _duration: 0
+  _isLockOn: 0
+  DetectWidth: 10
+  DetectHeight: 5
+  LaserLength: 10
+  LaserOrigin: {fileID: 7396207817695693831}
+  SameYThreshold: 3
+  LaserStartDelay: 3
+  LaserDuration: 3
+  LaserDamageRate: 1
+  LaserSpeed: 5
+  UseInstantLaser: 0
+  UseWallReflection: 1
+  MaxReflectionCount: 3
+  DestroyOnReflectionLimit: 1
+  MaxLesarAngle: 120
+  UseBarrier: 1
+  BarrierSpawnTiming: 0
+  UseBarrierRefraction: 0
+  RefractionDamageRate: 1.5
+  RefractionCanReflectWall: 1
+  LoopDelayAfterAction: 3
+  _barrierPrefab: {fileID: 8817881368668057541, guid: eee3cad405b36f245bb5afe60d88cabc, type: 3}
+  _barrierSpawnDistance: 3
+  _isFacingRight: 0
+  _refractionStrength: 0.4
+--- !u!120 &6713164752499862458
 LineRenderer:
   serializedVersion: 2
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1027266867805343763}
+  m_GameObject: {fileID: 3973506526556498496}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -286,3 +281,8 @@ LineRenderer:
   m_UseWorldSpace: 1
   m_Loop: 0
   m_ApplyActiveColorSpace: 1
+--- !u!4 &4354817625518829818 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
+  m_PrefabInstance: {fileID: 4316087762246014737}
+  m_PrefabAsset: {fileID: 0}
