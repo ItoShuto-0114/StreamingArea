@@ -13,5 +13,9 @@ MonoBehaviour:
   m_Name: LiveCommentData
   m_EditorClassIdentifier: Assembly-CSharp::LiveCommentDatabase
   _liveCommentData:
-  - _text: 
-    _state: 0
+  - _text: www
+    _state: 2
+  - _text: aaaa
+    _state: 2
+  - _text: hello
+    _state: 2
