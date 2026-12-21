@@ -25,7 +25,7 @@ Transform:
   m_GameObject: {fileID: 4933318769511620935}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.497, z: 0.366}
+  m_LocalPosition: {x: 0, y: 0.716, z: 0.366}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -41,7 +41,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 7.08
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_LocalPosition.y
@@ -85,7 +85,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 8a71073c49505e74c83faf2306370622, type: 2}
     - target: {fileID: 919132149155446097, guid: 1bee652d5a45779438927d55c6a7c0fe, type: 3}
       propertyPath: m_Name
-      value: TurretEnemy 1
+      value: TurretEnemy
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -142,9 +142,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee07e8c4a0f0a16438a14c213f1edfdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TurretEnemy
-  _hp: 10000
+  _hp: 500
   _speed: 0
-  _power: 0
+  _power: 30
   _duration: 0
   _isLockOn: 0
   DetectWidth: 10
@@ -155,7 +155,7 @@ MonoBehaviour:
   LaserStartDelay: 3
   LaserDuration: 3
   LaserDamageRate: 1
-  LaserSpeed: 5
+  LaserSpeed: 8
   UseInstantLaser: 0
   UseWallReflection: 1
   MaxReflectionCount: 3
@@ -179,7 +179,7 @@ LineRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3973506526556498496}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -197,7 +197,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 0}
+  - {fileID: 10303, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

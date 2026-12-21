@@ -174,8 +174,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cfc21e0df43b02541833a542e7e0a703, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlyingEnemy
-  _hp: 0
-  _speed: 0
+  _hp: 500
+  _speed: 1
   _power: 0
   _duration: 0
   _isLockOn: 0
@@ -183,8 +183,8 @@ MonoBehaviour:
   HoverHeight: 2
   HoverAmplitude: 0.2
   HoverFrequency: 2
+  ShotPowerRate: 1
   WanderMoveDistance: 1
-  WanderMoveTime: 0.8
   ShotInterval: 0.2
   ShotCooldownAfterBurst: 5
   UseTackle: 1
