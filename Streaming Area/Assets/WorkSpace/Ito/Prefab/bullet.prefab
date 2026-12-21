@@ -128,4 +128,4 @@ MonoBehaviour:
   _delayTime: 3
   ProjectileDamage: 10
   ProjectileLifeTime: 5
-  _moveToMuzzleTime: 1
+  _moveToMuzzleTime: 0.5

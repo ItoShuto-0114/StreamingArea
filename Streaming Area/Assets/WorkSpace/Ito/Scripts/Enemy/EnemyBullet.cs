@@ -5,9 +5,9 @@ public class EnemyBullet : MonoBehaviour
 {
     [Header("エナジー弾の速度"), SerializeField] float ProjectileSpeed = 10;
     [Header("とどまる時間"), SerializeField] float _delayTime = 3;
-    [Header("エネルギー弾のダメージ"), SerializeField] float ProjectileDamage;
     [Header("エネルギー弾が消えるまでの時間"), SerializeField] float ProjectileLifeTime = 5;
-    [Header("発射口から止まる位置までかかる時間"), SerializeField] float _moveToMuzzleTime = 0.2f; 
+    [Header("発射口から止まる位置までかかる時間"), SerializeField] float _moveToMuzzleTime = 0.2f;
+    float _damage;
     Vector3 _direction;
     bool _isMoving = false;
     Vector3 _muzzleTargetPos;
@@ -49,8 +49,9 @@ public class EnemyBullet : MonoBehaviour
         }
         _isMoving = true;
     }
-    public void Init(Vector3 muzzlePos,ObjectPool<EnemyBullet> pool)
+    public void Init(float power,Vector3 muzzlePos,ObjectPool<EnemyBullet> pool)
     {
+        _damage = power;
         _bulletPool = pool;
         _muzzleTargetPos = muzzlePos;
         _isMoving = false;
@@ -62,7 +63,7 @@ public class EnemyBullet : MonoBehaviour
         if (!other.CompareTag("Player")) return;
         if (other.TryGetComponent<IDamageable>(out var target))
         {
-            target.TakeDamage(ProjectileDamage);
+            target.TakeDamage(_damage);
             Release();
 
         }

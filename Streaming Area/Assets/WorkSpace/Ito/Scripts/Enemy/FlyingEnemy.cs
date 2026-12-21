@@ -8,8 +8,8 @@ public class FlyingEnemy : EnemyBase
     [Header("ホバリングの揺れの大きさ"), SerializeField] float HoverAmplitude = 0.2f;
     [Header("ホバリングの揺れの速さ"), SerializeField] float HoverFrequency = 2f;
     float _hoverOffSet;
+    [Header("弾の攻撃倍率"), SerializeField] float ShotPowerRate = 1;
     [Header("ランダム移動の最大移動距離"), SerializeField] float WanderMoveDistance = 1;
-    [Header("ランダム移動にかかる時間"), SerializeField] float WanderMoveTime = 0.8f;
     [Header("弾と弾の発射感覚"), SerializeField] float ShotInterval = 0.2f;
     [Header("射撃後の硬直時間"), SerializeField] float ShotCooldownAfterBurst = 5f;
     [Header("タックル攻撃"), SerializeField] bool UseTackle = false;
@@ -87,7 +87,7 @@ public class FlyingEnemy : EnemyBase
         _isFacingRight = _targetX.x > transform.position.x;
         UpdateFacing();
         var target = new Vector3(_targetX.x, transform.position.y, transform.position.z);
-        float speed = WanderMoveDistance / WanderMoveTime;
+        float speed = _speed;
         transform.position = Vector3.MoveTowards(transform.position, target, speed * Time.deltaTime);
         if (Mathf.Abs(transform.position.x - _targetX.x) < 0.01f)
         {
@@ -205,7 +205,7 @@ public class FlyingEnemy : EnemyBase
     void Shoot(Transform muzzle)
     {
         var bulletObj = _bulletPool.SpawnObject(_muzzle.position);
-            bulletObj.Init(muzzle.position,_bulletPool); // 本来の目標位置を渡す
+            bulletObj.Init(_power * ShotPowerRate,muzzle.position,_bulletPool); // 本来の目標位置を渡す
     }
     #endregion
     public IEnumerator Blink()//タックル直前点滅するメソッド

@@ -23,8 +23,11 @@ public class GameManager : Singleton<GameManager>
         Result = result;
         if(_isPlaying)
         {
-            _userData.ClearTime = Time.time - _startTime;
-            _isPlaying = false;
+            if(result == GameResult.Clear)
+            {
+                _userData.ClearTime = Time.time - _startTime;
+                _isPlaying = false;
+            }
         }
         EnemyManager.Instance?.ResetState();
         SceneController.Instance.SceneChanger("Result");
