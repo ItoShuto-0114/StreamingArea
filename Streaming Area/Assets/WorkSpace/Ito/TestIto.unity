@@ -708,7 +708,7 @@ PrefabInstance:
     - target: {fileID: -7511558181221131132, guid: 684cd2b0071ab8343af439b2356671dd, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 009076b707151254e9b4b1b5caa8f8a8, type: 2}
+      objectReference: {fileID: 2100000, guid: 2e969545d4e839e4c9f960621c864008, type: 2}
     - target: {fileID: 919132149155446097, guid: 684cd2b0071ab8343af439b2356671dd, type: 3}
       propertyPath: m_Name
       value: Ground
@@ -1316,10 +1316,6 @@ PrefabInstance:
     - target: {fileID: 3892799726496514722, guid: 836657f76c6b5f34eb4c3f38b672c58c, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 4866261338499428762, guid: 836657f76c6b5f34eb4c3f38b672c58c, type: 3}
-      propertyPath: _attack._power
-      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 5059915898708478041, guid: 836657f76c6b5f34eb4c3f38b672c58c, type: 3}
       propertyPath: m_LocalPosition.x
