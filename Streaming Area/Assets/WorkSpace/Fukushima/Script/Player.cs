@@ -189,6 +189,7 @@ public class Player : MonoBehaviour,IDamageable
     }
     public void TakeDamage(float damage)
     {
+        if (_attack.IsInvincible) return;
         float takedamagerate = _style.GetRates().TakeDamageRate;
         _currentHp = Mathf.Clamp(_currentHp - damage * takedamagerate, 0, _maxHp);
         _comboCounter?.AddFever(-_damageLossPoint, "ダメージ(被弾)");

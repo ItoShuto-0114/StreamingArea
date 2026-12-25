@@ -43,6 +43,11 @@ public class PlayerAttack
     [SerializeField] HitBox _chargeAttack = new() { Name = "チャージ攻撃", Offset = new Vector3(1, 0, 0), Size = new Vector3(2, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, ResonantPoint = 30, FeverPoint = 200f };
     [SerializeField] HitBox _jumpAttack = new() { Name = "ジャンプ攻撃", Offset = new Vector3(1, 0, 0), Size = new Vector3(2, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, ResonantPoint = 20, FeverPoint = 150f };
     [SerializeField] HitBox _dashAttack = new() { Name = "ダッシュ攻撃", Offset = new Vector3(1, 0, 0), Size = new Vector3(2, 1, 2), DamageRate = 1, Startup = 0.1f, Active = 0.1f, Recovery = 0.1f, ResonantPoint = 10, FeverPoint = 200f };
+
+    [Header("アニメーター")]
+    [SerializeField] Animator _anim;
+
+    public bool IsInvincible { get; private set; }
     Transform _player;
     int _facing;
     int _combo;
@@ -50,6 +55,7 @@ public class PlayerAttack
     float _chargeTime;
     bool _isCharging;
     bool _isAttacking;
+    
     HitBox _activeBox;
     bool _showBox;
     float _attackSpeedRate = 1;
@@ -100,6 +106,7 @@ public class PlayerAttack
     IEnumerator ChargeAttack(float charge)
     {
         _combo = 0;
+        PlayAnimation("ChargeAttack");
         _timer = 0;
         yield return AttackHitRoutine(_chargeAttack,_chargeAttack.Name ,charge * _power * _chargeAttack.DamageRate * _powerRate);
     }
@@ -110,14 +117,17 @@ public class PlayerAttack
         {
             case 0:
                 _combo = 1;
+                PlayAnimation("Attack1");
                 yield return AttackHitRoutine(_firstAttack,_firstAttack.Name, _power * _firstAttack.DamageRate * _powerRate);
                 break;
             case 1:
                 _combo = 2;
+                PlayAnimation("Attack2");
                 yield return AttackHitRoutine(_secondAttack,_secondAttack.Name, _power * _secondAttack.DamageRate * _powerRate);
                 break;
             case 2:
                 _combo = 0;
+                PlayAnimation("Attack3");
                 yield return AttackHitRoutine(_thirdAttack,_thirdAttack.Name, _power * _thirdAttack.DamageRate * _powerRate);
                 break;
         }
@@ -137,28 +147,47 @@ public class PlayerAttack
         {
             _player = EnemyManager.Instance?.PlayerTransform;
         }
-        if (_player == null || LockOnEnemies == null) yield break;
-        Vector3 origin = _player.transform.position;
+        if (_player == null || LockOnEnemies == null || LockOnEnemies.Count == 0) yield break;
+        IsInvincible = true;
+        try
+        {
+            PlayAnimation("SonicCharge");                       // 構える
+            Vector3 searchPos = _player.position;               // 敵を選ぶ基準の位置
             while (LockOnEnemies.Count > 0)
             {
-                var NextEnemy = EnemyManager.Instance?.NearistEnemy(LockOnEnemies, origin);
+                var NextEnemy = EnemyManager.Instance?.NearistEnemy(LockOnEnemies, searchPos);
                 if (NextEnemy == null)
                 {
+                    PlayAnimation("Caster_idle_v2_fbx");        // 途中で終わる時は待機へ戻す
                     yield break;
                 }
                 LockOnEnemies.Remove(NextEnemy);
-                origin = NextEnemy.transform.position + _offset;
-                yield return SonicDash(origin);
+                Vector3 enemyPos = NextEnemy.transform.position; // 先に保存
+                searchPos = enemyPos;
+
+                bool isLast = LockOnEnemies.Count == 0;
+                if (isLast)
+                {
+                    // 最後の敵の左側にだけワープして斬る
+                    Vector3 target = enemyPos + new Vector3(-_offset.x, _offset.y, _offset.z);
+                    yield return SonicDash(target);
+                    PlayAnimation("SonicSlash");
+                    yield return new WaitForSeconds(0.05f);
+                }
                 if (NextEnemy != null)
                 {
-                   NextEnemy.TakeDamage(_power * _sonicSlashpowerRate * _powerRate);
-                  _counter?.AddFever(_sonicSlashpoint, "音速斬りが当たった！");
+                    NextEnemy.TakeDamage(_power * _sonicSlashpowerRate * _powerRate);
+                    _counter?.AddFever(_sonicSlashpoint, "音速斬りが当たった！");
                 }
-           
-                
-                yield return new WaitForSeconds(_sonicSlashInterval);
+                yield return new WaitForSeconds(isLast ? 0.4f : _sonicSlashInterval);
             }
+        }
+        finally
+        {
+            IsInvincible = false;
+        }
     }
+       
     public IEnumerator SonicDash(Vector3 target)
     {
         Vector3 Start = _player.transform.position;
@@ -245,5 +274,14 @@ public class PlayerAttack
     public void SetResonantEnergy(ResonantEnergy ResonantEnergy)
     {
         _resonantEnergy = ResonantEnergy;
+    }
+    void PlayAnimation(string stateName)
+    {
+        if (_anim == null) return;
+        _anim.speed = _attackSpeedRate;
+        if (_anim != null)
+        {
+            _anim.CrossFadeInFixedTime(stateName, 0.05f, 0, 0f);
+        }
     }
 }
