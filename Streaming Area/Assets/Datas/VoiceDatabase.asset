@@ -12,4 +12,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1dce7c34cff6b284caa88ac53b795461, type: 3}
   m_Name: VoiceDatabase
   m_EditorClassIdentifier: Assembly-CSharp::VoiceDataBase
-  _items: []
+  _items:
+  - _key: V_Caster_0001
+    _clip: {fileID: 8300000, guid: 73a97e8da2c789247bf860f715f9a0c2, type: 3}
+  - _key: V_Caster_0002
+    _clip: {fileID: 8300000, guid: 162b67f1d02599b45a241b37d656a6bb, type: 3}
+  - _key: V_Caster_0003
+    _clip: {fileID: 8300000, guid: 3a286018b7f0fe942a259d78d5f575aa, type: 3}
+  - _key: V_Caster_0004
+    _clip: {fileID: 8300000, guid: 524f6b5b83c89d2468f21c5fe47e103e, type: 3}
+  - _key: V_Caster_0005
+    _clip: {fileID: 8300000, guid: 45aa1bede27ab8f4f96c8a29f3a20ad4, type: 3}
+  - _key: V_Sasya_0001
+    _clip: {fileID: 8300000, guid: c5421ad6925d2204780510706ddd2e5b, type: 3}
+  - _key: V_Sasya_0002
+    _clip: {fileID: 8300000, guid: 6ec2347b7d3cf8d4499e4dd757b96a6b, type: 3}
+  - _key: V_Sasya_0003
+    _clip: {fileID: 8300000, guid: b1d8a2c75f50bdf40aa027d14fc35b26, type: 3}
+  - _key: V_Sasya_0004
+    _clip: {fileID: 8300000, guid: 67f39dd6110057745932677ac057c30f, type: 3}
+  - _key: V_Sasya_0004
+    _clip: {fileID: 8300000, guid: 67f39dd6110057745932677ac057c30f, type: 3}
