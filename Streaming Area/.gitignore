@@ -14,6 +14,8 @@
 /[Ll]ogs/
 /[Uu]ser[Ss]ettings/
 /[Aa]ssets/[Ii]gnore/
+/[Aa]ssets/[Rr]esorces/LiveNovel/Voices
+/[Aa]ssets/[Rr]esorces/LiveNovel/Portrait
 *.log
 
 # By default unity supports Blender asset imports, *.blend1 blender files do not need to be commited to version control.
