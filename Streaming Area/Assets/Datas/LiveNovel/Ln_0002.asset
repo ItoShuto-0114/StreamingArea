@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 182e4ef092baa2642978b2f2dbd85fc8, type: 3}
+  m_Name: Ln_0002
+  m_EditorClassIdentifier: Assembly-CSharp::LiveNovelData
+  novelId: Ln_0002
+  lines:
+  - portraitId: Cha_Caster_Normal
+    voiceId: V_Caster_0001
+    text: "\u30AD\u30E3\u30B9\u30BF\u30FC\u3063\u3066\u4FFA\u306E\u3053\u3068\uFF1F"
+  - portraitId: Cha_Sasya_Normal
+    voiceId: V_Sasya_0003
+    text: "\u305D\u3046\u3060\u3088\u3002\u79C1\u306F\u30B5\u30FC\u30B7\u30E3\u3002\n\u30B2\u30FC\u30E0\u300CStreaming
+      Area\u300D\u306B\u3088\u3046\u3053\u305D\u3002"
+  - portraitId: Cha_Caster_Surprise
+    voiceId: V_Caster_0002
+    text: "\u3048\u2026\u2026\u3055\u3063\u304D\u4FFA\u304C\u914D\u4FE1\u3057\u3088\u3046\u3068\u3057\u3066\u305F\u30B2\u30FC\u30E0\u3058\u3083\u3093"
+  - portraitId: Cha_Sasya_Normal
+    voiceId: V_Sasya_0004
+    text: "\u305D\u306E\u901A\u308A\u3002\n\u30AD\u30E3\u30B9\u30BF\u30FC\u306B\u306F\u3053\u308C\u304B\u3089\u3053\u3053\u3067\u6226\u3063\u3066\u3082\u3089\u3046\u3088"
+  - portraitId: Cha_Caster_Surprise
+    voiceId: V_Caster_0003
+    text: "\u6226\u3046\u3063\u3066\u8A00\u3063\u305F\u3063\u3066\u3069\u3046\u3084\u3063\u3066\uFF1F\n\u30D1\u30EF\u30FC\u306B\u306F\u81EA\u4FE1\u3042\u308B\u3051\u3069\u3055"
+  - portraitId: Cha_Sasya_Normal
+    voiceId: V_Sasya_0005
+    text: "\u3082\u3061\u308D\u3093\u3001\u30B2\u30FC\u30E0\u306E\u4E3B\u4EBA\u516C\u3068\u8A00\u3048\u3070\u5263\u3067\u3057\u3087\u3002\u307B\u308C"
