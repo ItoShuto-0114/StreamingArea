@@ -25,6 +25,7 @@ public class AudioManager : Singleton<AudioManager>
         // 音量を設定する
         SetBGMVolume(_bgmVol);
         SetSEVolume(_seVol);
+        LiveNovelAssetLoader.VoiceClipResolver = GetVoice;
     }
 
     // BGMを再生する
@@ -71,6 +72,11 @@ public class AudioManager : Singleton<AudioManager>
         _voiceSource.Stop();
         _voiceSource.clip = data.clip;
         _voiceSource.Play();
+    }
+
+    public AudioClip GetVoice(string key)
+    {
+        return _voiceDataBase.TryGet(key,out var data) ? data.clip : null;
     }
 
     // BGM音量を変更する
