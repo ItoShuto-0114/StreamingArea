@@ -59,7 +59,7 @@ public class FlyingEnemy : EnemyBase
         if (player == null) return;
         _hoverOffSet = Mathf.Sin(Time.time * HoverFrequency) * HoverAmplitude;
       #region
-        _distance = Vector3.Distance(transform.position , player.position);//プレイヤーと敵の距離
+        _distance = Vector3.Distance(transform.position , PlayerTransform.position);//プレイヤーと敵の距離
         if (_distance > DetectRange && !_isAttack)//プレイヤーが範囲外に居たら
         {
             EnemyMove(); //ランダム移動
